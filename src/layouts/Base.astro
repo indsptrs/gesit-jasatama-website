@@ -34,6 +34,12 @@ const url = abs(routes[page][lang]);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style is:inline>
+      /* di dalam HTML supaya sudah aktif sebelum halaman baru tampil */
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
     <title>{title}</title>
     <meta name="description" content={description} />
     {!indexed && <meta name="robots" content="noindex" />}

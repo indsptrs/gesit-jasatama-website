@@ -254,6 +254,3 @@ ol p {
     transform: translateY(0.25em);
   }
 }
-@view-transition {
-  navigation: auto;
-}
