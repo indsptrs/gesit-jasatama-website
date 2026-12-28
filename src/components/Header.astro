@@ -1,0 +1,94 @@
+---
+import Wordmark from '../assets/wordmark.svg';
+import { getContent } from '../content';
+import { anchors, DIVISIONS, LANGS, routes, type Page } from '../content/routes';
+import type { Lang } from '../content/types';
+import Flag from './Flag.astro';
+import Floor from './Floor.astro';
+import Tick from './Tick.astro';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+const { lang, page } = Astro.props;
+const t = getContent(lang);
+const { ui } = t;
+const url = (p: Page) => routes[p][lang];
+const isDivision = (DIVISIONS as readonly Page[]).includes(page);
+// halaman testimonial tidak memiliki formulir permintaan
+const contact = `${page === 'testimonials' ? url('home') : ''}#${anchors[lang].contact}`;
+const current = (p: Page) => (page === p ? 'page' : undefined);
+---
+
+<header class:list={['nav', { dk: page !== 'about' }]}>
+  <div class="in">
+    <details class="mob">
+      <summary>
+        <span class="vh">{ui.menu}</span>
+        <i aria-hidden="true"></i>
+      </summary>
+      <nav aria-label={ui.nav}>
+        <div class="mdiv">
+          <p>{ui.services}</p>
+          <button class="mx" type="button" aria-label={ui.close}></button>
+          {DIVISIONS.map((d) => (
+            <a href={url(d)} aria-current={current(d)}>
+              <span class="mi" aria-hidden="true">
+                <Floor division={d} />
+              </span>
+              {t.divisions[d].name}
+            </a>
+          ))}
+        </div>
+        <a href={url('about')} aria-current={current('about')}>
+          {ui.about}
+        </a>
+        <a href={url('testimonials')} aria-current={current('testimonials')}>
+          {ui.testimonials}
+        </a>
+        <a href={`${url('home')}#${anchors[lang].faq}`}>FAQ</a>
+        <a class="btn" href={contact}>
+          {ui.request}
+        </a>
+      </nav>
+    </details>
+    <a class="logo" href={url('home')} aria-label="Gesit Jasatama">
+      <Wordmark />
+    </a>
+    <nav class="links" aria-label={ui.nav}>
+      <a href={`${url('home')}#${anchors[lang].services}`} aria-current={isDivision ? 'true' : undefined}>
+        {ui.services}
+      </a>
+      <a href={url('about')} aria-current={current('about')}>
+        {ui.about}
+      </a>
+      <a href={url('testimonials')} aria-current={current('testimonials')}>
+        {ui.testimonials}
+      </a>
+    </nav>
+    <div class="end">
+      <details class="langs">
+        <summary aria-label={`${ui.language}: ${t.langName}`}>
+          <i>
+            <Flag lang={lang} />
+          </i>
+        </summary>
+        <div>
+          {LANGS.map((l) => (
+            <a href={routes[page][l]} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
+              <i>
+                <Flag lang={l} />
+              </i>
+              {getContent(l).langName}
+              {l === lang && <Tick />}
+            </a>
+          ))}
+        </div>
+      </details>
+      <a class="btn sm" href={contact}>
+        {ui.cta}
+      </a>
+    </div>
+  </div>
+</header>

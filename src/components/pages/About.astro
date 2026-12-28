@@ -1,0 +1,129 @@
+---
+import { getContent } from '../../content';
+import { company } from '../../content/company';
+import { monogram } from '../../content/monogram';
+import { DIVISIONS, routes } from '../../content/routes';
+import type { Lang } from '../../content/types';
+import Base from '../../layouts/Base.astro';
+import Building from '../Building.astro';
+import Facts from '../Facts.astro';
+import Floor from '../Floor.astro';
+import Heading from '../Heading.astro';
+import InquiryForm from '../InquiryForm.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { aboutPage: t, divisions } = getContent(lang);
+const hours = company.hours[lang];
+---
+
+<Base lang={lang} page="about">
+  <section class="mhero">
+    <div class="in">
+      <div class="mg" aria-hidden="true">
+        {monogram.map((d, i) => (
+          <svg class={`g${i}`} viewBox="8 6 100 114">
+            <path d={d} />
+          </svg>
+        ))}
+      </div>
+      <div class="mt">
+        <Heading as="h1" text={t.title} atOnce />
+        <p class="lead">{t.lead}</p>
+      </div>
+    </div>
+  </section>
+  <Building lang={lang} variant="story">
+    <h2 class="vh" slot="title">
+      {t.historyTitle}
+    </h2>
+    {t.history.map((item) => (
+      <section class="step">
+        <div class="tx">
+          <p class="yr">{item.year}</p>
+          <h3>{item.title}</h3>
+          <p class="lead">{item.text}</p>
+        </div>
+      </section>
+    ))}
+  </Building>
+  <section class="how">
+    <div class="in">
+      <h2>{t.principlesTitle}</h2>
+      <dl>
+        {t.principles.map((item) => (
+          <div>
+            <dt>{item.name}</dt>
+            <dd>{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+  <section class="alt">
+    <div class="in">
+      <Heading text={t.divisionsTitle} />
+      <ul class="fold3">
+        {DIVISIONS.map((d) => (
+          <li>
+            <a href={routes[d][lang]}>
+              <span class="art" aria-hidden="true">
+                <Floor division={d} />
+              </span>
+              <strong>{divisions[d].name}</strong>
+              <span class="ds">{divisions[d].intro}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="data">
+    <div class="in">
+      <Heading text={t.companyTitle} />
+      <Facts lang={lang} />
+    </div>
+  </section>
+  <section class="office">
+    <div class="in">
+      <Heading text={t.officeTitle} />
+      <div class="omap">
+        <div class="oview">
+          <img src="/peta-contoh.svg" alt="" width="1200" height="800" loading="lazy" draggable="false" />
+          <div class="opin" aria-hidden="true">
+            <img src="/favicon.svg" alt="" width="64" height="64" />
+          </div>
+        </div>
+        <div class="ozoom">
+          <button type="button" data-zoom="1.4" aria-label={t.zoomIn}>
+            +
+          </button>
+          <button type="button" data-zoom=".714" aria-label={t.zoomOut}>
+            −
+          </button>
+        </div>
+        <div class="ocard">
+          <h3>{company.name}</h3>
+          <p>{company.address[lang]}</p>
+          <p>
+            {hours.days}, {hours.time}
+          </p>
+          <a class="btn" href={company.mapsUrl} target="_blank" rel="noopener">
+            {t.openMap}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <InquiryForm lang={lang} page="about" />
+</Base>
+<script>
+  import '../../scripts/building';
+  import '../../scripts/coverage-map';
+  import '../../scripts/hours';
+  import '../../scripts/office-map';
+  import '../../scripts/parallax';
+  import '../../scripts/form';
+</script>

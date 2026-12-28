@@ -1,0 +1,25 @@
+---
+interface Props {
+  quote: string;
+  name: string;
+  role: string;
+  division: string;
+  class?: string;
+  /** Isi kartu mengikuti formulir. */
+  live?: boolean;
+}
+const { quote, name, role, division, class: extra, live } = Astro.props;
+const slot = (field: string, placeholder: string) =>
+  live ? { 'data-slot': field, 'data-placeholder': placeholder } : {};
+---
+
+<figure class:list={['tcard', extra]}>
+  <blockquote {...slot('testimonial', quote)}>{quote}</blockquote>
+  <figcaption>
+    <b {...slot('name', name)}>{name}</b>
+    <span {...slot('role', role)}>{role}</span>
+    <span class="tdiv" {...slot('division', division)}>
+      {division}
+    </span>
+  </figcaption>
+</figure>

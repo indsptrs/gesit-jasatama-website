@@ -1,0 +1,18 @@
+---
+// Memecah kalimat per kata supaya setiap kata bisa muncul bergantian.
+interface Props {
+  text: string;
+  class?: string;
+  from?: number;
+}
+const { text, class: name = 'w', from = 0 } = Astro.props;
+const words = text.split(' ');
+---
+
+{words.map((word, i) => (
+  <Fragment>
+    <span class={name} style={`--i:${i + from}`}>
+      {word}
+    </span>{' '}
+  </Fragment>
+))}

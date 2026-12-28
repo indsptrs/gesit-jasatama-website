@@ -1,0 +1,68 @@
+---
+import { getContent } from '../content';
+import { company } from '../content/company';
+import { anchors, type Page } from '../content/routes';
+import type { Lang } from '../content/types';
+import { whatsappUrl } from '../scripts/inquiry';
+import DivisionChoice from './DivisionChoice.astro';
+import Field from './Field.astro';
+import Heading from './Heading.astro';
+import Shapes from './Shapes.astro';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+const { lang, page } = Astro.props;
+const { inquiry: f, ui } = getContent(lang);
+---
+
+<section class="contact" id={anchors[lang].contact}>
+  <div class="red">
+    <Shapes />
+    <div class="in">
+      <Heading text={f.title} />
+      <p class="sub">{f.text}</p>
+      <form class="gold" novalidate data-greeting={f.message.greeting} data-division-label={f.message.division}>
+        <div class="fields">
+          <DivisionChoice lang={lang} selected={page} />
+          <div class="two">
+            <Field
+              id="name"
+              label={f.name}
+              messageLabel={f.message.name}
+              error={f.errors.name}
+              max={80}
+              autocomplete="name"
+            />
+            <Field
+              id="company"
+              label={f.company}
+              messageLabel={f.message.company}
+              optional={ui.optional}
+              max={80}
+              autocomplete="organization"
+            />
+          </div>
+          <Field
+            id="need"
+            label={f.need}
+            messageLabel={f.message.need}
+            hint={f.needHint}
+            error={f.errors.need}
+            rows={4}
+            max={600}
+          />
+        </div>
+        <div class="side">
+          <h3>{f.preview}</h3>
+          <pre class="prev"></pre>
+          <a class="btn go" target="_blank" rel="noopener" href={whatsappUrl(company.whatsapp)}>
+            {f.submit}
+          </a>
+          <p class="hint">{f.privacy}</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

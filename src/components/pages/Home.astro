@@ -1,0 +1,148 @@
+---
+import { getContent } from '../../content';
+import { company } from '../../content/company';
+import { anchors, DIVISIONS, routes, slugify, slugOf } from '../../content/routes';
+import type { Lang } from '../../content/types';
+import Base from '../../layouts/Base.astro';
+import Building from '../Building.astro';
+import Facts from '../Facts.astro';
+import Faq from '../Faq.astro';
+import Heading from '../Heading.astro';
+import InquiryForm from '../InquiryForm.astro';
+import Process from '../Process.astro';
+import Shapes from '../Shapes.astro';
+import TestimonialFan from '../TestimonialFan.astro';
+import Words from '../Words.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { hero, statement, divisions, ui } = getContent(lang);
+const clauses = hero.title.split(/(?<=,) /);
+const home = new URL('/', Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${home}#organisasi`,
+  name: company.name,
+  url: home,
+  logo: new URL('/favicon.svg', home).href,
+  description: statement.body,
+};
+---
+
+<Base lang={lang} page="home" schema={schema}>
+  <Building lang={lang} variant="home">
+    <section class="step first">
+      <div class="tx">
+        <h1 class="blur at-once big">
+          {clauses.map((c, i) => (
+            <Fragment>
+              <span class="cl">
+                <Words text={c} from={i * 8} />
+              </span>{' '}
+            </Fragment>
+          ))}
+        </h1>
+        <p class="lead">{hero.lead}</p>
+        <div class="acts">
+          <a class="btn" href={`#${anchors[lang].contact}`}>
+            {ui.request}
+          </a>
+          <a class="btn ghost" href={`#${anchors[lang].services}`}>
+            {hero.seeServices}
+          </a>
+        </div>
+      </div>
+    </section>
+    <div id={anchors[lang].services}>
+      {DIVISIONS.map((d, floor) => (
+        <section class="step" id={slugOf(d, lang)}>
+          <div class="tx">
+            {floor === 0 && <p class="tip">{hero.swipeHint}</p>}
+            <Heading text={divisions[d].name} />
+            <p class="lead">{divisions[d].intro}</p>
+            <div class="chips" role="group" aria-label={divisions[d].name}>
+              {divisions[d].items.map((item, i) => (
+                <button
+                  class="chip"
+                  type="button"
+                  data-floor={floor}
+                  data-object={i}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                >
+                  {item.name}
+                </button>
+              ))}
+            </div>
+            <div class="infos">
+              {divisions[d].items.map((item, i) => (
+                <div class:list={['info', { cur: i === 0 }]} data-floor={floor} data-object={i}>
+                  <h3>{item.name}</h3>
+                  <dl>
+                    <div>
+                      <dt>{d === 'trading' ? ui.goods : ui.scope}</dt>
+                      <dd>{item.summary}</dd>
+                    </div>
+                    <div>
+                      <dt>{ui.required}</dt>
+                      <dd>{item.ask}</dd>
+                    </div>
+                  </dl>
+                  <a class="btn" href={`${routes[d][lang]}#${slugify(item.name)}`}>
+                    {ui.moreInfo}
+                    <span class="vh"> {item.name}</span>
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+    <div class="mono" aria-hidden="true" slot="before">
+      <Shapes />
+    </div>
+    <Fragment slot="labels">
+      {DIVISIONS.map((d) => (
+        <a class="lab" href={`#${slugOf(d, lang)}`}>
+          {divisions[d].label[0]}
+          <br />
+          {divisions[d].label[1]}
+          <small>{divisions[d].tagline}</small>
+        </a>
+      ))}
+    </Fragment>
+  </Building>
+  <section class="about">
+    <div class="in">
+      <h2 class="vh">{ui.about}</h2>
+      <div class="abh">
+        <p class="state">
+          <Words text={statement.text} class="r" />
+        </p>
+        <div>
+          <p class="sub">{statement.body}</p>
+          <a class="btn ghost" href={routes.about[lang]}>
+            {statement.link}
+          </a>
+        </div>
+      </div>
+      <Facts lang={lang} />
+    </div>
+  </section>
+  <Process lang={lang} />
+  <TestimonialFan lang={lang} />
+  <Faq lang={lang} />
+  <InquiryForm lang={lang} page="home" />
+</Base>
+<script>
+  import '../../scripts/building';
+  import '../../scripts/coverage-map';
+  import '../../scripts/hours';
+  import '../../scripts/folder';
+  import '../../scripts/tilt';
+  import '../../scripts/faq';
+  import '../../scripts/form';
+</script>

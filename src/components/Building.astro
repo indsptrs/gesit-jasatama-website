@@ -1,0 +1,57 @@
+---
+// Kanvas gedung 3D dan penandanya. Langkah scroll diisi lewat slot.
+import { getContent } from '../content';
+import { DIVISIONS } from '../content/routes';
+import type { Division, Lang } from '../content/types';
+
+interface Props {
+  lang: Lang;
+  variant: 'home' | 'service' | 'story';
+  /** Divisi yang ditampilkan pada halaman layanan. */
+  division?: Division;
+}
+const { lang, variant, division } = Astro.props;
+const t = getContent(lang);
+const pinned = variant === 'home' ? DIVISIONS : division ? [division] : [];
+const hint = variant === 'home' ? t.hero.dragHint : t.service.hint;
+---
+
+<div class:list={['scene', { one: variant === 'service', story: variant === 'story' }]} data-focus={division}>
+  <slot name="title" />
+  <div class="steps">
+    <slot />
+  </div>
+  <div class="cv">
+    <slot name="before" />
+    <canvas aria-hidden="true"></canvas>
+    <div class="fb">
+      <slot name="fallback">
+        <img src="/gedung-utuh.svg" alt="" width="437" height="556" loading="lazy" />
+      </slot>
+    </div>
+    <slot name="labels" />
+    {pinned.map((d) =>
+      t.divisions[d].items.map((item, i) => (
+        <button
+          class:list={['pin', { sel: variant === 'home' && i === 0 }]}
+          type="button"
+          tabindex="-1"
+          aria-hidden="true"
+          data-floor={DIVISIONS.indexOf(d)}
+          data-object={i}
+        >
+          <i />
+          <span>
+            {item.name}
+            {variant === 'service' && <small>{item.summary}</small>}
+          </span>
+        </button>
+      )),
+    )}
+    {variant !== 'story' && (
+      <p class="drag" aria-hidden="true">
+        {hint}
+      </p>
+    )}
+  </div>
+</div>

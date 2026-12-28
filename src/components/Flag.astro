@@ -1,0 +1,21 @@
+---
+import type { Lang } from '../content/types';
+interface Props {
+  lang: Lang;
+}
+---
+
+{Astro.props.lang === 'id' ? (
+  <svg viewBox="0 0 26 26" aria-hidden="true">
+    <path fill="#fff" d="M0 0h26v26H0z" />
+    <path fill="#CE1126" d="M0 0h26v13H0z" />
+  </svg>
+) : (
+  <svg viewBox="0 0 30 30" aria-hidden="true">
+    <path fill="#012169" d="M0 0h30v30H0z" />
+    <path stroke="#fff" stroke-width="6" d="m0 0 30 30M30 0 0 30" />
+    <path stroke="#C8102E" stroke-width="2" d="m-1 1 16 16M31-1 15 15M14 16-1 31M15 13l16 16" />
+    <path stroke="#fff" stroke-width="10" d="M15 0v30M0 15h30" />
+    <path stroke="#C8102E" stroke-width="6" d="M15 0v30M0 15h30" />
+  </svg>
+)}

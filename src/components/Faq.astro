@@ -1,0 +1,105 @@
+---
+import { getContent } from '../content';
+import { company } from '../content/company';
+import { anchors, DIVISIONS, routes } from '../content/routes';
+import type { Division, Lang, Topic } from '../content/types';
+import { whatsappUrl } from '../scripts/inquiry';
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+import OpenStatus from './OpenStatus.astro';
+import Words from './Words.astro';
+
+interface Props {
+  lang: Lang;
+  /** Hanya pertanyaan divisi ini. Tanpa nilai, semua pertanyaan dengan saringan topik. */
+  division?: Division;
+}
+const { lang, division } = Astro.props;
+const { faq, divisions, ui } = getContent(lang);
+const topics: Topic[] = ['general', ...DIVISIONS];
+const shortName = (topic: Topic) => (topic === 'general' ? ui.general : divisions[topic].short);
+const fullName = (topic: Topic) => (topic === 'general' ? ui.general : divisions[topic].name);
+const rows = faq.items.filter((item) => !division || item.topic === division);
+const { ask } = faq;
+---
+
+<section class="alt faq" id={anchors[lang].faq}>
+  <div class="in">
+    <div class="fhead">
+      <Heading text={division ? faq.serviceTitle : faq.title} />
+      <p class="sub">{faq.sub}</p>
+      <form
+        class="askbox"
+        novalidate
+        data-greeting={ask.greeting}
+        data-topic-label={ask.messageTopic}
+        data-question-label={ask.messageQuestion}
+      >
+        <h3>{ask.title}</h3>
+        <p>{ask.text}</p>
+        <fieldset>
+          <legend>{ask.topic}</legend>
+          <div class="topics">
+            {topics.map((topic) => (
+              <label>
+                <input type="radio" name="topic" value={fullName(topic)} checked={topic === (division ?? 'general')} />
+                <span>{shortName(topic)}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <label for="question">{ask.label}</label>
+        <textarea
+          id="question"
+          rows="3"
+          maxlength="500"
+          placeholder={ask.placeholder}
+          aria-describedby="error-question"
+        ></textarea>
+        <p class="err" id="error-question" hidden>
+          {ask.error}
+        </p>
+        <a class="btn" target="_blank" rel="noopener" href={whatsappUrl(company.whatsapp)}>
+          {ask.submit}
+          <Icon name="send" />
+        </a>
+        <OpenStatus lang={lang} />
+      </form>
+    </div>
+    <div class="flist">
+      {!division && (
+        <div class="chips" role="group" aria-label={faq.title}>
+          <button class="chip" type="button" data-topic="" aria-pressed="true">
+            {ui.all}
+          </button>
+          {topics.map((topic) => (
+            <button class="chip" type="button" data-topic={topic} aria-pressed="false">
+              {shortName(topic)}
+            </button>
+          ))}
+        </div>
+      )}
+      <div class="qs">
+        <span class="glide" aria-hidden="true"></span>
+        {rows.map(({ topic, q, a }, i) => (
+          <details data-topic={topic} style={`view-transition-name:q-${i}`} open={i === 0}>
+            <summary>
+              <h3>{q}</h3>
+              <i aria-hidden="true" />
+            </summary>
+            <div class="ans">
+              <p>
+                <Words text={a} class="aw" />
+              </p>
+              {topic !== 'general' && !division && (
+                <a href={routes[topic][lang]}>
+                  {faq.seeService} {divisions[topic].name}
+                </a>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

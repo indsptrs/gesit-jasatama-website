@@ -1,0 +1,32 @@
+---
+import { getContent } from '../content';
+import { anchors, routes } from '../content/routes';
+import type { Lang } from '../content/types';
+import Heading from './Heading.astro';
+import TestimonialCard from './TestimonialCard.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { testimonials, divisions, ui } = getContent(lang);
+const page = routes.testimonials[lang];
+---
+
+<section class="testi">
+  <div class="in">
+    <Heading text={testimonials.title} />
+    <p class="sub">{testimonials.sub}</p>
+    <div class="fan" tabindex="0" role="region" aria-label={ui.testimonials}>
+      {testimonials.items.slice(0, 3).map((item, i) => (
+        <div class={`f${i}`}>
+          <TestimonialCard {...item} division={divisions[item.division].name} class={`tilt c${i}`} />
+        </div>
+      ))}
+    </div>
+    <p class="tinv">
+      <a href={page}>{testimonials.seeAll}</a>
+      <a href={`${page}#${anchors[lang].write}`}>{testimonials.give}</a>
+    </p>
+  </div>
+</section>

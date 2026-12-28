@@ -1,0 +1,14 @@
+---
+import Words from './Words.astro';
+interface Props {
+  text: string;
+  /** Langsung bergerak saat halaman dibuka, tanpa menunggu JavaScript. */
+  atOnce?: boolean;
+  as?: 'h1' | 'h2';
+}
+const { text, atOnce, as: Tag = 'h2' } = Astro.props;
+---
+
+<Tag class:list={['blur', { 'at-once': atOnce }]}>
+  <Words text={text} />
+</Tag>

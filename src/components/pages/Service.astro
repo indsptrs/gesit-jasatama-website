@@ -1,0 +1,135 @@
+---
+import { getContent } from '../../content';
+import { company } from '../../content/company';
+import { anchors, routes, slugify } from '../../content/routes';
+import type { Division, Lang } from '../../content/types';
+import Base from '../../layouts/Base.astro';
+import Building from '../Building.astro';
+import Faq from '../Faq.astro';
+import Floor from '../Floor.astro';
+import Heading from '../Heading.astro';
+import Icon from '../Icon.astro';
+import InquiryForm from '../InquiryForm.astro';
+import Tick from '../Tick.astro';
+
+interface Props {
+  lang: Lang;
+  division: Division;
+}
+const { lang, division } = Astro.props;
+const { divisions, service, facts, ui } = getContent(lang);
+const d = divisions[division];
+const contact = `#${anchors[lang].contact}`;
+const workTitle = { maintenance: service.jobs, it: service.make, trading: ui.goods }[division];
+// singkatan seperti AC dan UI/UX tetap kapital di tengah kalimat
+const inSentence = (text: string) => (/^[A-Z]{2}/.test(text) ? text : text[0]!.toLowerCase() + text.slice(1));
+const ready = service.ready.replace('{n}', '0').replace('{total}', String(d.prep.length));
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: d.name,
+  description: d.intro,
+  areaServed: facts.areaName,
+  url: new URL(routes[division][lang], Astro.site).href,
+  provider: { '@type': 'Organization', name: company.name, url: new URL('/', Astro.site).href },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: workTitle,
+    itemListElement: d.items.map((item) => ({ '@type': 'OfferCatalog', name: item.name, description: item.detail })),
+  },
+};
+---
+
+<Base lang={lang} page={division} schema={schema}>
+  <Building lang={lang} variant="service" division={division}>
+    <section class="step first" id="ringkasan">
+      <div class="tx">
+        <p class="crumb">
+          <a href={routes.home[lang]}>{ui.home}</a> / {d.name}
+        </p>
+        <Heading as="h1" text={d.title} atOnce />
+        <p class="lead">{d.intro}</p>
+        <div class="acts">
+          <a class="btn" href={`#${slugify(d.items[0]!.name)}`}>
+            {getContent(lang).hero.seeServices}
+          </a>
+        </div>
+        <p class="tip">{service.hint}</p>
+      </div>
+    </section>
+    {d.items.map((item) => (
+      <section class="step" id={slugify(item.name)}>
+        <div class="tx">
+          <h2>{item.name}</h2>
+          <p class="lead">{item.detail}</p>
+          <h3 class="wh">{workTitle}</h3>
+          <ul class="work">
+            {item.work.map((job) => (
+              <li>
+                <Tick />
+                {job}
+              </li>
+            ))}
+          </ul>
+          <div class="acts">
+            <a class="btn" href={contact} data-need={item.name}>
+              {service.consult} {inSentence(item.name)}
+            </a>
+          </div>
+          <p class="need">
+            <b>{service.prepare}:</b> {inSentence(item.ask)}.
+          </p>
+        </div>
+      </section>
+    ))}
+    <nav class="svc" aria-label={service.jump} slot="before">
+      <a href="#ringkasan" aria-current="true">
+        {service.overview}
+      </a>
+      {d.items.map((item) => (
+        <a href={`#${slugify(item.name)}`}>{item.name}</a>
+      ))}
+    </nav>
+    <Floor division={division} slot="fallback" />
+  </Building>
+  <section class="prep" data-ready={service.ready}>
+    <div class="in">
+      <div class="phead">
+        <Heading text={service.prepTitle} />
+        <p>{service.prepText}</p>
+        <div class="pfoot">
+          <p class="pn" role="status">
+            {ready}
+          </p>
+          <div class="bar" aria-hidden="true">
+            <i></i>
+          </div>
+          <a class="btn" href={contact}>
+            {service.toForm}
+          </a>
+        </div>
+      </div>
+      <div class="pcards">
+        {d.prep.map((item) => (
+          <button type="button" aria-pressed="false" data-name={item.name}>
+            <Icon name={item.icon} />
+            <b>{item.name}</b>
+            <span>{item.hint}</span>
+            <i aria-hidden="true">
+              <Tick />
+            </i>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Faq lang={lang} division={division} />
+  <InquiryForm lang={lang} page={division} />
+</Base>
+<script>
+  import '../../scripts/building';
+  import '../../scripts/prep';
+  import '../../scripts/hours';
+  import '../../scripts/faq';
+  import '../../scripts/form';
+</script>

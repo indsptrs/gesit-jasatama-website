@@ -1,0 +1,61 @@
+/* Dibuat oleh scripts/tokens.mjs. Ubah nilainya di tokens/*.json. */
+@theme static {
+  --color-primary: #111113;
+  --color-accent: #e6482e;
+  --color-action: #c93b23;
+  --color-action-hover: #111113;
+  --color-on-action: #ffffff;
+  --color-accent-soft: #fdf2f0;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f6f6f4;
+  --color-surface-dark: #111113;
+  --color-text: #2e3035;
+  --color-text-muted: #64666b;
+  --color-text-on-dark: #e4e4e2;
+  --color-border: #e4e4e2;
+  --color-border-input: #64666b;
+  --color-surface-mid: #dcdcd9;
+  --color-surface-raised: #26272b;
+  --color-success: #1f7a45;
+  --color-success-on-dark: #5bd08a;
+  --color-error-on-dark: #ffb4a6;
+  --font-heading: 'Geist Variable', system-ui, Arial, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --text-h1-size: 2.125rem;
+  --text-h1-line-height: 1.12;
+  --text-h2-size: 1.625rem;
+  --text-h2-line-height: 1.2;
+  --text-h3-size: 1.125rem;
+  --text-h3-line-height: 1.35;
+  --text-body-size: 1rem;
+  --text-body-line-height: 1.618;
+  --text-label-size: 0.8125rem;
+  --text-label-line-height: 1.35;
+  --space-8: 8px;
+  --space-13: 13px;
+  --space-21: 21px;
+  --space-34: 34px;
+  --space-55: 55px;
+  --space-89: 89px;
+  --space-144: 144px;
+  --section-gap: 72px;
+  --section-pad: 55px;
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-badge: 9999px;
+  --layout-container: 1280px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-h1-size: 3.4375rem;
+    --text-h2-size: 2.125rem;
+    --text-h3-size: 1.3125rem;
+    --section-gap: 144px;
+    --section-pad: 89px;
+  }
+}

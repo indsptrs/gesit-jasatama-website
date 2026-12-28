@@ -1,0 +1,140 @@
+---
+import { getContent } from '../../content';
+import { company } from '../../content/company';
+import { anchors, DIVISIONS } from '../../content/routes';
+import type { Lang } from '../../content/types';
+import Base from '../../layouts/Base.astro';
+import { whatsappUrl } from '../../scripts/inquiry';
+import DivisionChoice from '../DivisionChoice.astro';
+import Field from '../Field.astro';
+import Heading from '../Heading.astro';
+import TestimonialCard from '../TestimonialCard.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { testimonialPage: t, testimonials, divisions, inquiry, ui } = getContent(lang);
+const write = anchors[lang].write;
+const sample = testimonials.items[0]!;
+const optional = ui.optional;
+---
+
+<Base lang={lang} page="testimonials">
+  <section class="wall">
+    <div class="in">
+      <Heading as="h1" text={t.title} atOnce />
+      <p class="lead">{t.lead}</p>
+      <div class="wbar">
+        <div class="chips" role="group" aria-label={inquiry.division}>
+          <button class="chip" type="button" data-division="" aria-pressed="true">
+            {ui.all}
+          </button>
+          {DIVISIONS.map((d) => (
+            <button class="chip" type="button" data-division={d} aria-pressed="false">
+              {divisions[d].short}
+            </button>
+          ))}
+        </div>
+        <a class="btn" href={`#${write}`}>
+          {testimonials.give}
+        </a>
+      </div>
+    </div>
+    <ul class="track" tabindex="0" aria-label={ui.testimonials}>
+      {testimonials.items.map((item) => (
+        <li data-division={item.division}>
+          <TestimonialCard
+            {...item}
+            division={divisions[item.division].name}
+            class={`k${DIVISIONS.indexOf(item.division)}`}
+          />
+        </li>
+      ))}
+    </ul>
+    <div class="in arrs">
+      {[ui.prev, ui.next].map((label) => (
+        <button class="arr" type="button" aria-label={label}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M5 12h14m-6-6 6 6-6 6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      ))}
+    </div>
+  </section>
+  <section class="tform" id={write}>
+    <div class="in">
+      <Heading text={t.formTitle} />
+      <p class="lead">{t.formLead}</p>
+      <form class="gold" novalidate data-greeting={t.greeting} data-division-label={inquiry.division}>
+        <div class="fields">
+          <DivisionChoice lang={lang} />
+          <div class="two">
+            <Field id="name" label={inquiry.name} error={inquiry.errors.name} max={80} autocomplete="name" />
+            <Field id="role" label={t.role} optional={optional} max={100} />
+          </div>
+          <div class="two one">
+            <Field id="job" label={t.job} optional={optional} max={120} />
+          </div>
+          <Field id="testimonial" label={t.text} hint={t.textHint} error={t.errors.text} rows={5} max={400} />
+          <div>
+            <label class="opt ok">
+              <input type="checkbox" id="consent" value={t.consent} aria-describedby="error-consent" />
+              <span>{t.consent}</span>
+            </label>
+            <p class="err" id="error-consent" hidden>
+              {t.errors.consent}
+            </p>
+          </div>
+        </div>
+        <div class="side">
+          <h3>{t.preview}</h3>
+          <div class="tilt">
+            <TestimonialCard
+              quote={t.placeholder}
+              name={sample.name}
+              role={sample.role}
+              division={inquiry.division}
+              class="c1"
+              live
+            />
+          </div>
+          <a class="btn go" target="_blank" rel="noopener" href={whatsappUrl(company.whatsapp)}>
+            {t.submit}
+          </a>
+          <div class="sent" role="status" hidden>
+            <p>
+              <b>{t.sent}</b>
+            </p>
+            <p>{t.sentNote}</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section class="alt">
+    <div class="in">
+      <Heading text={t.stepsTitle} />
+      <ol class="track3" data-s="0">
+        {t.steps.map((step) => (
+          <li>
+            <h3>{step.name}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+<script>
+  import '../../scripts/wall';
+  import '../../scripts/tilt';
+  import '../../scripts/form';
+</script>

@@ -1,0 +1,59 @@
+---
+import { getContent } from '../content';
+import { company } from '../content/company';
+import { anchors, DIVISIONS, LANGS, routes, type Page } from '../content/routes';
+import type { Lang } from '../content/types';
+import { whatsappUrl } from '../scripts/inquiry';
+import Flag from './Flag.astro';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+const { lang, page } = Astro.props;
+const t = getContent(lang);
+const home = routes.home[lang];
+const hours = company.hours[lang];
+---
+
+<footer>
+  <div class="in">
+    <div class="fl">
+      <a href={home} class="ptlogo">
+        <img src="/logo-putih.svg" alt={company.name} width="160" height="40" loading="lazy" />
+      </a>
+      <p>{t.footer.tagline}</p>
+    </div>
+    <div>
+      <h2>{t.footer.services}</h2>
+      {DIVISIONS.map((d) => (
+        <a href={routes[d][lang]}>{t.divisions[d].name}</a>
+      ))}
+    </div>
+    <div>
+      <h2>{t.ui.contact}</h2>
+      <a href={`${routes.testimonials[lang]}#${anchors[lang].write}`}>{t.footer.giveTestimonial}</a>
+      <a href={`${home}#${anchors[lang].faq}`}>FAQ</a>
+      <a href={whatsappUrl(company.whatsapp)} target="_blank" rel="noopener">
+        WhatsApp
+      </a>
+      <p>{company.address[lang]}</p>
+      <p>
+        {hours.days}, {hours.time}
+      </p>
+    </div>
+    <div class="fgl">
+      {LANGS.map((l) => (
+        <a href={routes[page][l]} hreflang={l} lang={l}>
+          <i>
+            <Flag lang={l} />
+          </i>
+          {getContent(l).langName}
+        </a>
+      ))}
+    </div>
+    <p class="copy">
+      © {new Date().getFullYear()} {company.name}
+    </p>
+  </div>
+</footer>

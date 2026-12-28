@@ -1,0 +1,98 @@
+---
+// Map berisi empat lembar: percakapan, catatan, penawaran, dan berita acara.
+import { getContent } from '../content';
+import type { Lang, Sheet } from '../content/types';
+import Heading from './Heading.astro';
+import Tick from './Tick.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { process } = getContent(Astro.props.lang);
+const { chat, review, quote, handover } = process;
+const signatures = [
+  [handover.client, 'M4 24c10-22 16-22 14-6s8 8 14-4 8 14 18 4 14-6 34-8'],
+  [handover.team, 'M4 14c14-10 20-4 12 8s10 6 16-6 10 12 20 2 12 2 32-6'],
+];
+const sheets: (Sheet & { totalLabel?: string; total?: string })[] = [review, quote];
+---
+
+<section class="alt berkas">
+  <div class="in">
+    <Heading text={process.title} />
+    <p class="sub">{process.sub}</p>
+    <ol class="folder">
+      {process.steps.map((step, i) => (
+        <li style={`--n:${i}`} class={`b${i + 1}k`}>
+          <h3>
+            <button type="button">
+              <span>{i + 1}</span>
+              <em>{step.name}</em>
+            </button>
+          </h3>
+          <div class="sheet">
+            <div>
+              <p class="nm" aria-hidden="true">
+                {step.name}
+              </p>
+              <p>{step.text}</p>
+            </div>
+            <div class="doc" aria-hidden="true">
+              {i === 0 && (
+                <div class="chat">
+                  {chat.map((line) => (
+                    <p>{line}</p>
+                  ))}
+                </div>
+              )}
+              {(i === 1 || i === 2) &&
+                [sheets[i - 1]!].map((sheet) => (
+                  <div class="paper">
+                    <b>{sheet.title}</b>
+                    <dl>
+                      {sheet.rows.map(([label, value]) => (
+                        <div>
+                          <dt>{label}</dt>
+                          <dd>{value}</dd>
+                        </div>
+                      ))}
+                      {sheet.total && (
+                        <div class="tot">
+                          <dt>{sheet.totalLabel}</dt>
+                          <dd>{sheet.total}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  </div>
+                ))}
+              {i === 3 && (
+                <div class="paper">
+                  <b>{handover.title}</b>
+                  <ul>
+                    {handover.checks.map((check) => (
+                      <li>
+                        <Tick />
+                        {check}
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="sig">
+                    {signatures.map(([name, path]) => (
+                      <div>
+                        <svg viewBox="0 0 90 34">
+                          <path d={path} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        {name}
+                      </div>
+                    ))}
+                  </div>
+                  <span class="stamp">{handover.stamp}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

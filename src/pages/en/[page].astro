@@ -1,0 +1,8 @@
+---
+import SubPage from '../../components/pages/SubPage.astro';
+import { subPages } from '../../content/routes';
+
+export const getStaticPaths = () => subPages('en');
+---
+
+<SubPage lang="en" page={Astro.props.page} />

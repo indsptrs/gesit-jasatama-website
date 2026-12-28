@@ -1,0 +1,15 @@
+@layer components, utilities;
+@import 'tailwindcss/utilities' layer(utilities);
+@import './tokens.css';
+@import './base.css' layer(components);
+@import './form.css' layer(components);
+@import './nav.css' layer(components);
+@import './scene.css' layer(components);
+@import './service.css' layer(components);
+@import './facts.css' layer(components);
+@import './process.css' layer(components);
+@import './testimonial-card.css' layer(components);
+@import './testimonials.css' layer(components);
+@import './faq.css' layer(components);
+@import './about.css' layer(components);
+@import './footer.css' layer(components);

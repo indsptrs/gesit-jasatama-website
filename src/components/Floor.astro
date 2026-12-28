@@ -1,0 +1,11 @@
+---
+// Gambar satu lantai gedung dari sprite, dipakai di menu, kartu divisi, dan saat WebGL tidak tersedia.
+import type { Division } from '../content/types';
+interface Props {
+  division: Division;
+}
+---
+
+<svg viewBox="0 0 380 288" aria-hidden="true">
+  <use href={`/gedung.svg#${Astro.props.division}`}></use>
+</svg>

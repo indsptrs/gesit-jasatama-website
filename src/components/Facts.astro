@@ -1,0 +1,73 @@
+---
+import { getContent } from '../content';
+import { company } from '../content/company';
+import type { Lang } from '../content/types';
+import OpenStatus from './OpenStatus.astro';
+import Shapes from './Shapes.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { facts } = getContent(lang);
+const hours = company.hours[lang];
+const cities = [
+  { name: { id: 'Jakarta Selatan', en: 'South Jakarta' }[lang], x: 106.81, y: -6.27 },
+  { name: 'Tangerang', x: 106.64, y: -6.18 },
+  { name: 'Bekasi', x: 107.0, y: -6.24 },
+  { name: 'Depok', x: 106.8, y: -6.41 },
+  { name: 'Bogor', x: 106.8, y: -6.6 },
+];
+// batas peta sama dengan src/scripts/coverage-map.ts
+const position = (x: number, y: number) =>
+  `left:${(((x - 106.44) / 0.72) * 100).toFixed(1)}%;top:${(((-5.95 - y) / 0.76) * 100).toFixed(1)}%`;
+---
+
+<div class="tiles">
+  <div class="tile tmap">
+    <div class="tt">
+      <h3>{facts.area}</h3>
+      <p class="tb">{facts.areaName}</p>
+    </div>
+    <div class="map">
+      <canvas aria-hidden="true"></canvas>
+      <ul>
+        {cities.map(({ name, x, y }, i) => (
+          <li class:list={[{ 'off on': i === 0 }]} style={position(x, y)} data-x={x} data-y={y}>
+            <button type="button">{name}</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="tf">
+      <p>
+        <b>{facts.officeLabel}</b> {company.address[lang]}
+      </p>
+    </div>
+  </div>
+  <div class="tile tyear">
+    <h3>{facts.year}</h3>
+    <p class="big">{company.founded}</p>
+    <div class="tf">
+      <p>{facts.yearNote}</p>
+    </div>
+    <Shapes />
+  </div>
+  <div class="tile thour">
+    <h3>{facts.hours}</h3>
+    <p class="tb">
+      {hours.days}
+      <br />
+      {hours.time}
+    </p>
+    <ol class="week" aria-hidden="true">
+      {facts.weekShort.map((name, i) => (
+        <li class:list={[{ cl: i > 4 }]}>
+          <i />
+          {name}
+        </li>
+      ))}
+    </ol>
+    <OpenStatus lang={lang} />
+  </div>
+</div>

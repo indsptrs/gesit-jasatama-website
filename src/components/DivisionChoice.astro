@@ -1,0 +1,29 @@
+---
+import { getContent } from '../content';
+import { DIVISIONS, type Page } from '../content/routes';
+import type { Lang } from '../content/types';
+interface Props {
+  lang: Lang;
+  selected?: Page;
+}
+const { lang, selected } = Astro.props;
+const { inquiry, divisions } = getContent(lang);
+---
+
+<fieldset aria-describedby="error-division">
+  <legend>{inquiry.division}</legend>
+  <div class="opts">
+    {DIVISIONS.map((d) => (
+      <label class="opt">
+        <input type="radio" name="division" value={divisions[d].name} checked={d === selected} />
+        <span class="lg">{divisions[d].name}</span>
+        <span class="sh" aria-hidden="true">
+          {divisions[d].short}
+        </span>
+      </label>
+    ))}
+  </div>
+  <p class="err" id="error-division" hidden>
+    {inquiry.errors.division}
+  </p>
+</fieldset>

@@ -1,0 +1,43 @@
+---
+// Satu isian formulir beserta petunjuk dan pesan kesalahannya.
+interface Props {
+  id: string;
+  label: string;
+  /** Nama baris di pesan WhatsApp. */
+  messageLabel?: string;
+  hint?: string;
+  /** Pesan saat kosong. Isian tanpa pesan ini bersifat opsional. */
+  error?: string;
+  optional?: string;
+  rows?: number;
+  max: number;
+  autocomplete?: 'name' | 'organization';
+}
+const { id, label, messageLabel = label, hint, error, optional, rows, max, autocomplete } = Astro.props;
+const shared = {
+  id,
+  'data-label': messageLabel,
+  maxlength: max,
+  required: !!error,
+  'aria-describedby': [hint && `hint-${id}`, error && `error-${id}`].filter(Boolean).join(' ') || undefined,
+};
+---
+
+<div>
+  <label for={id}>
+    {label}
+    {!error && ' '}
+    {!error && <small>({optional})</small>}
+  </label>
+  {hint && (
+    <p class="hint" id={`hint-${id}`}>
+      {hint}
+    </p>
+  )}
+  {rows ? <textarea {...shared} rows={rows} /> : <input {...shared} autocomplete={autocomplete} />}
+  {error && (
+    <p class="err" id={`error-${id}`} hidden>
+      {error}
+    </p>
+  )}
+</div>

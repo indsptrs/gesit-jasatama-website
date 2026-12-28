@@ -1,0 +1,22 @@
+---
+// Memilih halaman berdasarkan URL. Dipakai bersama oleh kedua bahasa.
+import type { Page } from '../../content/routes';
+import type { Lang } from '../../content/types';
+import About from './About.astro';
+import Service from './Service.astro';
+import Testimonials from './Testimonials.astro';
+
+interface Props {
+  lang: Lang;
+  page: Exclude<Page, 'home'>;
+}
+const { lang, page } = Astro.props;
+---
+
+{page === 'about' ? (
+  <About lang={lang} />
+) : page === 'testimonials' ? (
+  <Testimonials lang={lang} />
+) : (
+  <Service lang={lang} division={page} />
+)}
