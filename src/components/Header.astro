@@ -23,36 +23,6 @@ const current = (p: Page) => (page === p ? 'page' : undefined);
 
 <header class:list={['nav', { dk: page !== 'about' }]}>
   <div class="in">
-    <details class="mob">
-      <summary>
-        <span class="vh">{ui.menu}</span>
-        <i aria-hidden="true"></i>
-      </summary>
-      <nav aria-label={ui.nav}>
-        <div class="mdiv">
-          <p>{ui.services}</p>
-          <button class="mx" type="button" aria-label={ui.close}></button>
-          {DIVISIONS.map((d) => (
-            <a href={url(d)} aria-current={current(d)}>
-              <span class="mi" aria-hidden="true">
-                <Floor division={d} />
-              </span>
-              {t.divisions[d].name}
-            </a>
-          ))}
-        </div>
-        <a href={url('about')} aria-current={current('about')}>
-          {ui.about}
-        </a>
-        <a href={url('testimonials')} aria-current={current('testimonials')}>
-          {ui.testimonials}
-        </a>
-        <a href={`${url('home')}#${anchors[lang].faq}`}>FAQ</a>
-        <a class="btn" href={contact}>
-          {ui.request}
-        </a>
-      </nav>
-    </details>
     <a class="logo" href={url('home')} aria-label="Gesit Jasatama">
       <Wordmark />
     </a>
@@ -90,5 +60,35 @@ const current = (p: Page) => (page === p ? 'page' : undefined);
         {ui.cta}
       </a>
     </div>
+    <details class="mob">
+      <summary>
+        <span class="vh">{ui.menu}</span>
+        <i aria-hidden="true"></i>
+      </summary>
+      <nav aria-label={ui.nav}>
+        <div class="mdiv">
+          <p>{ui.services}</p>
+          <button class="mx" type="button" aria-label={ui.close}></button>
+          {DIVISIONS.map((d) => (
+            <a href={url(d)} aria-current={current(d)}>
+              <span class="mi" aria-hidden="true">
+                <Floor division={d} />
+              </span>
+              {t.divisions[d].name}
+            </a>
+          ))}
+        </div>
+        <a href={url('about')} aria-current={current('about')}>
+          {ui.about}
+        </a>
+        <a href={url('testimonials')} aria-current={current('testimonials')}>
+          {ui.testimonials}
+        </a>
+        <a href={`${url('home')}#${anchors[lang].faq}`}>FAQ</a>
+        <a class="btn" href={contact}>
+          {ui.request}
+        </a>
+      </nav>
+    </details>
   </div>
 </header>

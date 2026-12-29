@@ -9,6 +9,7 @@ if (production && (pending.length || !process.env.SITE_URL)) {
 
 export default defineConfig({
   site: process.env.SITE_URL || 'http://localhost:4321',
+  devToolbar: { enabled: false },
   trailingSlash: 'always',
   i18n: { locales: ['id', 'en'], defaultLocale: 'id' },
   // skrip selalu berupa file supaya CSP tidak perlu mengizinkan skrip inline

@@ -272,7 +272,7 @@
     top: 0;
     width: 100%;
     height: 65px;
-    padding-inline: var(--edge) 13px;
+    padding-inline: var(--edge) 9px;
     border: 0;
     border-radius: 0;
     background: none;
@@ -282,10 +282,9 @@
   .nav.sc .logo {
     padding: 0;
   }
-  .nav .btn.sm,
-  .nav.sc .btn.sm {
-    display: inline-flex;
-    border-radius: var(--radius-control);
+  .nav .in,
+  .nav.sc .in {
+    gap: 5px;
   }
   .nav .mob nav,
   .nav.sc .mob nav {
@@ -348,12 +347,6 @@
   .mob nav .btn {
     color: var(--color-surface);
     border: 0;
-  }
-}
-@media (max-width: 359px) {
-  .nav .btn.sm {
-    padding-inline: 11px;
-    font-size: 14px;
   }
 }
 .nav {
@@ -462,7 +455,7 @@
     align-items: center;
     justify-content: flex-start;
     gap: 5px;
-    padding-inline: calc(var(--edge) - 13px) var(--edge);
+    padding-inline: var(--edge) calc(var(--edge) - 12px);
   }
   .nav .end {
     margin-left: auto;
@@ -572,10 +565,6 @@
   }
 }
 @media (max-width: 359px) {
-  .nav .btn.sm {
-    padding-inline: 10px;
-    font-size: 14px;
-  }
   .nav .end {
     gap: 3px;
   }
