@@ -19,7 +19,7 @@
     "@fontsource-variable/geist": "^6.0.1",
     "@fontsource/ibm-plex-sans": "^6.0.1",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.3",
+    "astro": "~7.5.4",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
@@ -32,5 +32,10 @@
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.77.0"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
   }
 }
