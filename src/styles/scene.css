@@ -208,12 +208,6 @@
 .scene:has(.cl:hover) .cl:not(:hover) {
   opacity: 0.45;
 }
-.mono {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  will-change: transform;
-}
 .cv canvas {
   position: relative;
 }
@@ -392,9 +386,6 @@
   .infos {
     max-width: 29em;
   }
-  .mono {
-    inset-inline: max(0px, calc((100% - 1440px) / 2));
-  }
 }
 .pin:not(.sel, :hover) i {
   width: 16px;
@@ -564,18 +555,6 @@
     display: none;
   }
 }
-
-.mono .shapes svg {
-  animation: none;
-  top: auto;
-  bottom: -9%;
-  right: -14%;
-  width: min(100vw, 65svh, 560px);
-}
-.mono .shapes path,
-.mono .shapes .s2 path {
-  fill: color-mix(in srgb, var(--color-surface-raised) 50%, var(--color-surface-dark));
-}
 .lab small {
   display: none;
 }
@@ -588,12 +567,6 @@
   color: var(--color-text);
 }
 @media (min-width: 1024px) {
-  .mono .shapes svg {
-    right: -4%;
-    bottom: -14%;
-    width: min(58vw, 112%);
-    max-width: 920px;
-  }
   .lab small {
     font-weight: 400;
     font-size: var(--text-label-size);
@@ -601,14 +574,5 @@
   }
   .lab:is(:hover, :focus-visible) small {
     display: block;
-  }
-}
-@media (max-width: 1023px) {
-  .gl .mono .shapes svg {
-    width: var(--width);
-    left: var(--left);
-    top: var(--top);
-    right: auto;
-    bottom: auto;
   }
 }

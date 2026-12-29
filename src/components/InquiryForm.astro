@@ -7,7 +7,6 @@ import { whatsappUrl } from '../scripts/inquiry';
 import DivisionChoice from './DivisionChoice.astro';
 import Field from './Field.astro';
 import Heading from './Heading.astro';
-import Shapes from './Shapes.astro';
 
 interface Props {
   lang: Lang;
@@ -19,7 +18,6 @@ const { inquiry: f, ui } = getContent(lang);
 
 <section class="contact" id={anchors[lang].contact}>
   <div class="red">
-    <Shapes />
     <div class="in">
       <Heading text={f.title} />
       <p class="sub">{f.text}</p>

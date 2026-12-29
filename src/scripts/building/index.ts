@@ -63,7 +63,6 @@ function start(root: HTMLElement) {
     object: Number(el.dataset.object),
   }));
   const jumps = all<HTMLAnchorElement>('.svc a', root);
-  const mono = root.querySelector<HTMLElement>('.mono');
 
   // Beranda: gedung utuh, lalu satu lantai per langkah.
   // Layanan: satu lantai, lalu satu benda per langkah. Cerita: lantai bertambah tiap langkah.
@@ -289,10 +288,6 @@ function start(root: HTMLElement) {
       el.classList.toggle('flip', left > width - (width < 1024 ? 170 : 250));
       place(el, left, top, 'translate(-22px, -34px)');
     }
-    if (mono) {
-      mono.style.opacity = String(shown);
-      place(mono, yaw * -60, (pitch - PITCH) * 160 + (1 - shown) * -140);
-    }
   };
 
   const tick = (time: number) => {
@@ -336,13 +331,6 @@ function start(root: HTMLElement) {
         Object.assign(now, to);
         if (!story && !reducedMotion.matches) now.yaw! -= 0.5;
         born = performance.now();
-      }
-      if (mono && width < 1024) {
-        const p = pose(0);
-        const size = p.scale * 18.5;
-        mono.style.setProperty('--width', `${size}px`);
-        mono.style.setProperty('--left', `${width / 2 + p.x * width - size * 0.58}px`);
-        mono.style.setProperty('--top', `${height / 2 - (p.y * height) / 2 - size * 0.56}px`);
       }
       paint();
       wake();

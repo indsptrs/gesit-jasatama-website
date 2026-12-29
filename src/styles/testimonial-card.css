@@ -46,9 +46,19 @@
   margin-top: var(--space-34);
 }
 .tinv a {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-21);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-control);
+  color: var(--color-primary);
   font-weight: 600;
-  display: inline-block;
-  padding: 10px 0;
+  text-decoration: none;
+}
+.tinv a:first-child {
+  background: var(--color-primary);
+  color: var(--color-surface);
 }
 .testi {
   overflow: clip;
@@ -139,18 +149,5 @@
     display: grid;
     gap: var(--space-8);
     margin-top: var(--space-21);
-  }
-  .tinv a {
-    display: grid;
-    place-items: center;
-    min-height: 48px;
-    border: 1px solid var(--color-primary);
-    border-radius: var(--radius-control);
-    color: var(--color-primary);
-    text-decoration: none;
-  }
-  .tinv a:first-child {
-    background: var(--color-primary);
-    color: var(--color-surface);
   }
 }

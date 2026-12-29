@@ -148,19 +148,6 @@
   background: var(--color-action);
   color: var(--color-surface);
 }
-.tyear .shapes svg {
-  animation: none;
-  width: 320px;
-  right: -55px;
-  top: -34px;
-}
-.tyear > *:not(.shapes) {
-  position: relative;
-  z-index: 1;
-}
-.tyear .shapes {
-  z-index: 0;
-}
 .big {
   margin-top: auto;
   font: 700 clamp(96px, 27vw, 190px)/0.86 var(--font-heading);

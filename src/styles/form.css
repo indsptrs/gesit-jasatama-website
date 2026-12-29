@@ -128,18 +128,6 @@ textarea {
     gap: var(--space-55);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .shapes svg {
-      animation: drift linear both;
-      animation-timeline: --red;
-      animation-range: cover;
-    }
-    .red {
-      view-timeline: --red block;
-    }
-  }
-}
 .contact {
   padding: 0 13px 13px;
 }
@@ -175,32 +163,6 @@ textarea {
 }
 .red .prev {
   background: var(--color-surface);
-}
-.shapes {
-  position: absolute;
-  inset: 0;
-}
-.shapes svg {
-  position: absolute;
-  right: -3%;
-  top: -10%;
-  width: min(89vw, 720px);
-  height: auto;
-}
-.shapes path {
-  fill: color-mix(in srgb, var(--color-primary) 16%, transparent);
-}
-.s0 {
-  --d: 34px;
-}
-.s1 {
-  --d: 89px;
-}
-.s2 {
-  --d: -55px;
-}
-.shapes .s2 path {
-  fill: var(--color-primary);
 }
 @media (min-width: 768px) {
   .red form {

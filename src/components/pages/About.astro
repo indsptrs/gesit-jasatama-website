@@ -1,7 +1,6 @@
 ---
 import { getContent } from '../../content';
 import { company } from '../../content/company';
-import { monogram } from '../../content/monogram';
 import { DIVISIONS, routes } from '../../content/routes';
 import type { Lang } from '../../content/types';
 import Base from '../../layouts/Base.astro';
@@ -22,17 +21,24 @@ const hours = company.hours[lang];
 <Base lang={lang} page="about">
   <section class="mhero">
     <div class="in">
-      <div class="mg" aria-hidden="true">
-        {monogram.map((d, i) => (
-          <svg class={`g${i}`} viewBox="8 6 100 114">
-            <path d={d} />
-          </svg>
-        ))}
-      </div>
-      <div class="mt">
+      <div>
         <Heading as="h1" text={t.title} atOnce />
         <p class="lead">{t.lead}</p>
       </div>
+      <h2 class="vh">{t.divisionsTitle}</h2>
+      <ul>
+        {DIVISIONS.map((d) => (
+          <li>
+            <a href={routes[d][lang]}>
+              <span class="art" aria-hidden="true">
+                <Floor division={d} />
+              </span>
+              <strong>{divisions[d].name}</strong>
+              <span>{divisions[d].intro}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
   <Building lang={lang} variant="story">
@@ -60,24 +66,6 @@ const hours = company.hours[lang];
           </div>
         ))}
       </dl>
-    </div>
-  </section>
-  <section class="alt">
-    <div class="in">
-      <Heading text={t.divisionsTitle} />
-      <ul class="fold3">
-        {DIVISIONS.map((d) => (
-          <li>
-            <a href={routes[d][lang]}>
-              <span class="art" aria-hidden="true">
-                <Floor division={d} />
-              </span>
-              <strong>{divisions[d].name}</strong>
-              <span class="ds">{divisions[d].intro}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
   <section class="data">
@@ -124,6 +112,5 @@ const hours = company.hours[lang];
   import '../../scripts/coverage-map';
   import '../../scripts/hours';
   import '../../scripts/office-map';
-  import '../../scripts/parallax';
   import '../../scripts/form';
 </script>

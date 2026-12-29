@@ -3,7 +3,6 @@ import { getContent } from '../content';
 import { company } from '../content/company';
 import type { Lang } from '../content/types';
 import OpenStatus from './OpenStatus.astro';
-import Shapes from './Shapes.astro';
 
 interface Props {
   lang: Lang;
@@ -51,7 +50,6 @@ const position = (x: number, y: number) =>
     <div class="tf">
       <p>{facts.yearNote}</p>
     </div>
-    <Shapes />
   </div>
   <div class="tile thour">
     <h3>{facts.hours}</h3>
